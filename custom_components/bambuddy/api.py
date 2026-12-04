@@ -12,7 +12,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import aiohttp
 
-from .const import MANAGE_INVENTORY, OPTIONAL_PERMISSIONS, REQUIRED_SCOPES
+from .const import MANAGE_INVENTORY, NEEDED_SCOPES, OPTIONAL_PERMISSIONS, REQUIRED_SCOPES
 from .models import is_int
 
 _LOGGER = logging.getLogger(__name__)
@@ -146,7 +146,7 @@ class KeyScopes(dict[str, bool]):
 
     @property
     def missing(self) -> list[str]:
-        return [scope for scope in REQUIRED_SCOPES if not self.get(scope)]
+        return [scope for scope in REQUIRED_SCOPES if scope in NEEDED_SCOPES and not self.get(scope)]
 
     def marks(self) -> dict[str, str]:
         """For the texts' placeholders: the symbols, no words -- the texts

@@ -374,7 +374,8 @@ class AutoOff:
 def gets_auto_off(plugs: BamBuddyPlugCoordinator, plug: Plug) -> bool:
     """The printer's own plug -- BamBuddy's pick among those that power it
     -- where it switches: one switch-off per printer, never two."""
-    return plug.kind == "switch" and plugs.main_plug(plug.printer_id) == plug.id
+    # Read-only fork: Home Assistant never switches a printer's plug.
+    return False
 
 
 def auto_off_for(entry: BamBuddyConfigEntry, plug: Plug) -> AutoOff | None:

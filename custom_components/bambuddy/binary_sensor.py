@@ -217,7 +217,8 @@ def _add_plug_states(coordinator: BamBuddyPlugCoordinator, async_add_entities: A
     watches (MQTT)."""
 
     def create(plug: Plug) -> list[tuple[str, Callable[[], BinarySensorEntity]]]:
-        if plug.kind != "monitor":
+        # Read-only fork: a plug that switches has no switch here either.
+        if plug.kind not in ("monitor", "switch"):
             return []
         return [("power", partial(BamBuddyPlugState, coordinator, plug))]
 

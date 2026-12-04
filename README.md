@@ -4,6 +4,17 @@
 
 <h1 align="center">BamBuddy – Home Assistant Integration</h1>
 
+> [!IMPORTANT]
+> **Read-only fork.** This is a fork of [Spegeli/hacs_bambuddy](https://github.com/Spegeli/hacs_bambuddy) that only shows your printers' state. It never changes anything on a printer, its plugs or in BamBuddy:
+>
+> - It needs an API key with **Read Status** only. Leave Control Printer and Manage Maintenance off: BamBuddy then refuses any change, whatever Home Assistant does.
+> - It has no buttons, switches, selects, numbers, fans or lights, and no switch-off after the print. A smart plug that BamBuddy can switch shows its state as a binary sensor.
+> - Only the actions that read are kept: `get_print_objects`, `run_diagnostic`, `get_k_profiles`, `get_filaments` and `get_spools`.
+> - On the BamBuddy printer card, turn on **Hide controls**.
+>
+> Everything below is the original README.
+
+
 <p align="center">
   <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Spegeli&repository=hacs_bambuddy&category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace (formerly HACS)."></a>
 </p>

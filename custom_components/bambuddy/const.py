@@ -45,6 +45,11 @@ REQUIRED_SCOPES: dict[str, frozenset[str]] = {
 # of them is needed: a key without one gets no reauth and no repair.
 # Manage Inventory: spools may be assigned to slots.
 MANAGE_INVENTORY = "inventory:update"
+
+# Read-only fork: the integration controls nothing, so a key needs Read Status
+# only. Control Printer and Manage Maintenance are still shown (marks), never
+# asked for: BamBuddy refuses every control with such a key.
+NEEDED_SCOPES = frozenset({"read_status"})
 OPTIONAL_PERMISSIONS = frozenset(
     {"websocket:connect", "inventory:read", "inventory:view_assignments", "filaments:read", MANAGE_INVENTORY}
 )

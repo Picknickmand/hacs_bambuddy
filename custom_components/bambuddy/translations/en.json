@@ -11,7 +11,7 @@
         },
         "data_description": {
           "url": "The address you open BamBuddy with in your browser, for example `192.168.1.20:8000` or `{example_url}`.",
-          "api_key": "Create one in BamBuddy under Settings → API Keys, with all three permissions: Read Status, Control Printer and Manage Maintenance.",
+          "api_key": "Create one in BamBuddy under Settings → API Keys, with the Read Status permission. This read-only version needs no other.",
           "verify_ssl": "Only matters for https addresses. Turn it off if BamBuddy uses a self-signed certificate."
         }
       },
@@ -31,7 +31,7 @@
       },
       "reauth_confirm": {
         "title": "New BamBuddy API key needed",
-        "description": "BamBuddy at {url} no longer accepts the stored API key: it was deleted, has expired or was turned off. Your devices, entities and their history are kept.\n\nTo create a new API key:\n\n1. In BamBuddy, open Settings → API Keys and choose “Create Key”.\n2. Give it a name, such as “Home Assistant”, and tick Read Status, Control Printer and Manage Maintenance.\n3. Copy the key and paste it below. BamBuddy shows it only once.",
+        "description": "BamBuddy at {url} no longer accepts the stored API key: it was deleted, has expired or was turned off. Your devices, entities and their history are kept.\n\nTo create a new API key:\n\n1. In BamBuddy, open Settings → API Keys and choose “Create Key”.\n2. Give it a name, such as “Home Assistant”, and tick Read Status. This read-only version needs no other permission.\n3. Copy the key and paste it below. BamBuddy shows it only once.",
         "data": {
           "api_key": "API key"
         },
@@ -41,7 +41,7 @@
       },
       "reauth_scopes": {
         "title": "New BamBuddy API key needed",
-        "description": "BamBuddy at {url} knows the stored API key, but it lacks permissions this integration needs:\n\n- Read Status {stored_read_status}\n- Control Printer {stored_control_printer}\n- Manage Maintenance {stored_manage_maintenance}\n\nBamBuddy cannot add permissions to an existing key. If you ticked one marked ✗ in BamBuddy, the key's owner may not do it: give them that right, or create the key as a user who has it. Your devices, entities and their history are kept.\n\nTo create a new API key:\n\n1. In BamBuddy, open Settings → API Keys and choose “Create Key”.\n2. Give it a name, such as “Home Assistant”, and tick Read Status, Control Printer and Manage Maintenance.\n3. Copy the key and paste it below. BamBuddy shows it only once.",
+        "description": "BamBuddy at {url} knows the stored API key, but it lacks permissions this integration needs:\n\n- Read Status {stored_read_status}\n\nBamBuddy cannot add permissions to an existing key. If you ticked one marked ✗ in BamBuddy, the key's owner may not do it: give them that right, or create the key as a user who has it. Your devices, entities and their history are kept.\n\nTo create a new API key:\n\n1. In BamBuddy, open Settings → API Keys and choose “Create Key”.\n2. Give it a name, such as “Home Assistant”, and tick Read Status. This read-only version needs no other permission.\n3. Copy the key and paste it below. BamBuddy shows it only once.",
         "data": {
           "api_key": "API key"
         },
@@ -51,7 +51,7 @@
       },
       "reauth_owner": {
         "title": "New BamBuddy API key needed",
-        "description": "BamBuddy at {url} knows the stored API key, but its owner is deactivated or deleted in BamBuddy. Your devices, entities and their history are kept.\n\nTo create a new API key:\n\n1. Sign in to BamBuddy as an active user, open Settings → API Keys and choose “Create Key”.\n2. Give it a name, such as “Home Assistant”, and tick Read Status, Control Printer and Manage Maintenance.\n3. Copy the key and paste it below. BamBuddy shows it only once.",
+        "description": "BamBuddy at {url} knows the stored API key, but its owner is deactivated or deleted in BamBuddy. Your devices, entities and their history are kept.\n\nTo create a new API key:\n\n1. Sign in to BamBuddy as an active user, open Settings → API Keys and choose “Create Key”.\n2. Give it a name, such as “Home Assistant”, and tick Read Status. This read-only version needs no other permission.\n3. Copy the key and paste it below. BamBuddy shows it only once.",
         "data": {
           "api_key": "API key"
         },
@@ -69,7 +69,7 @@
         },
         "data_description": {
           "url": "The address you open BamBuddy with in your browser, for example `192.168.1.20:8000` or `{example_url}`.",
-          "api_key": "Leave it empty to keep the current key. A new one needs all three permissions: Read Status, Control Printer and Manage Maintenance.",
+          "api_key": "Leave it empty to keep the current key. A new one needs the Read Status permission.",
           "verify_ssl": "Only matters for https addresses. Turn it off if BamBuddy uses a self-signed certificate."
         }
       },
@@ -131,12 +131,12 @@
     "error": {
       "cannot_connect": "BamBuddy does not answer at this address, or this is not BamBuddy's address. Check the address including the port (usually 8000) and that BamBuddy is running.",
       "invalid_auth": "BamBuddy does not accept this API key. Check that you pasted all of it. BamBuddy shows a key only once: if you no longer have it, create a new one.",
-      "missing_scopes": "The API key you entered lacks permissions: Read Status {read_status}, Control Printer {control_printer}, Manage Maintenance {manage_maintenance}. BamBuddy cannot add permissions to an existing key: create a new one with all three. If you ticked one marked ✗ in BamBuddy, the key's owner may not do it: give them that right, or create the key as a user who has it.",
-      "key_owner_inactive": "BamBuddy knows this API key, but its owner is deactivated or deleted. Sign in to BamBuddy as an active user and create a new key with Read Status, Control Printer and Manage Maintenance.",
+      "missing_scopes": "The API key you entered lacks a permission: Read Status {read_status}. BamBuddy cannot add permissions to an existing key: create a new one with Read Status. If you ticked one marked ✗ in BamBuddy, the key's owner may not do it: give them that right, or create the key as a user who has it.",
+      "key_owner_inactive": "BamBuddy knows this API key, but its owner is deactivated or deleted. Sign in to BamBuddy as an active user and create a new key with Read Status.",
       "bambuddy_refused": "BamBuddy refused a read although the API key has every permission the integration needs: {error}",
       "stored_key_refused": "BamBuddy no longer accepts the stored API key. Enter a new one.",
       "stored_key_refused_at_address": "The BamBuddy server at this address does not accept the stored API key. Enter a key from this BamBuddy server.",
-      "stored_key_scopes": "The stored API key lacks permissions: Read Status {read_status}, Control Printer {control_printer}, Manage Maintenance {manage_maintenance}. Enter a new one with all three.",
+      "stored_key_scopes": "The stored API key lacks a permission: Read Status {read_status}. Enter a new one with Read Status.",
       "stored_key_owner": "The stored API key's owner is deactivated or deleted in BamBuddy. Enter a new one, created as an active user.",
       "invalid_url": "This is not a valid address. Enter it like 192.168.1.20:8000 or {example_url}.",
       "not_bambuddy": "No BamBuddy answers at this address, or it is older than version {minimum}.",
@@ -883,10 +883,10 @@
       "message": "BamBuddy refused the API key; it is checked again within a minute."
     },
     "key_scopes_missing": {
-      "message": "The API key lacks permissions the integration needs (Read Status {read_status}, Control Printer {control_printer}, Manage Maintenance {manage_maintenance}). Enter a new key under Settings → Repairs."
+      "message": "The API key lacks permissions the integration needs (Read Status {read_status}). Enter a new key under Settings → Repairs."
     },
     "key_owner_inactive": {
-      "message": "The API key's owner is deactivated or deleted in BamBuddy. Sign in to BamBuddy as an active user, create a key with Read Status, Control Printer and Manage Maintenance, and enter it under Settings → Repairs."
+      "message": "The API key's owner is deactivated or deleted in BamBuddy. Sign in to BamBuddy as an active user, create a key with Read Status, and enter it under Settings → Repairs."
     },
     "key_check_unreadable": {
       "message": "BamBuddy's answer about the API key names no permissions. Update the integration, or report it."

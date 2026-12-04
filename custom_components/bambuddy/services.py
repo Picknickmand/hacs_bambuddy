@@ -1157,6 +1157,9 @@ _RESPONSES = {"get_print_objects", "run_diagnostic", "get_k_profiles", "get_fila
 def async_setup_services(hass: HomeAssistant) -> None:
     """Register the actions once, for every entry."""
     for name, handler in _HANDLERS.items():
+        if name not in _RESPONSES:
+            # Read-only fork: the actions that change something are left out.
+            continue
         hass.services.async_register(
             DOMAIN,
             name,
